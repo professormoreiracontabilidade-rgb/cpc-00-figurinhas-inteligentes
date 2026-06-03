@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPC 00 - Estrutura Conceitual</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family: Arial, sans-serif;
+  background:#0f172a;
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+}
+
+.app{
+  width:100%;
+  max-width:430px;
+  min-height:100vh;
+  background:linear-gradient(180deg,#1e3a8a,#0f172a);
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+}
+
+header{
+  text-align:center;
+  background:#020617;
+  border-radius:18px;
+  padding:14px;
+  border:3px solid #60a5fa;
+  margin-bottom:12px;
+}
+
+header h1{
+  font-size:20px;
+  color:#bfdbfe;
+}
+
+header p{
+  font-size:14px;
+  margin-top:6px;
+  color:#e0f2fe;
+}
+
+.card{
+  display:none;
+  flex:1;
+  background:#f8fafc;
+  color:#0f172a;
+  border-radius:22px;
+  padding:18px;
+  overflow-y:auto;
+  border:4px solid #93c5fd;
+  box-shadow:0 0 18px rgba(0,0,0,.35);
+}
+
+.card.active{
+  display:block;
+}
+
+.badge{
+  background:#2563eb;
+  color:#fff;
+  padding:8px 12px;
+  display:inline-block;
+  border-radius:20px;
+  font-weight:bold;
+  margin-bottom:12px;
+}
+
+h2{
+  font-size:24px;
+  color:#1e3a8a;
+  margin-bottom:12px;
+}
+
+h3{
+  font-size:20px;
+  color:#1d4ed8;
+  margin:15px 0 8px;
+}
+
+p, li{
+  font-size:18px;
+  line-height:1.45;
+  margin-bottom:10px;
+}
+
+ul{
+  padding-left:22px;
+}
+
+.smart-sticker{
+  background:linear-gradient(135deg,#dbeafe,#ffffff);
+  border:4px dashed #2563eb;
+  border-radius:24px;
+  padding:20px;
+  text-align:center;
+  margin-top:10px;
+}
+
+.smart-sticker .emoji{
+  font-size:72px;
+  margin-bottom:10px;
+}
+
+.smart-sticker strong{
+  font-size:26px;
+  color:#1e3a8a;
+}
+
+.flashcard{
+  background:#dbeafe;
+  border-radius:20px;
+  padding:22px;
+  min-height:280px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-size:24px;
+  font-weight:bold;
+  color:#0f172a;
+  border:4px solid #2563eb;
+  cursor:pointer;
+}
+
+.flash-answer{
+  display:none;
+  color:#166534;
+}
+
+.flashcard.show .flash-question{
+  display:none;
+}
+
+.flashcard.show .flash-answer{
+  display:block;
+}
+
+.option{
+  display:block;
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  border-radius:14px;
+  border:2px solid #2563eb;
+  background:#e0f2fe;
+  color:#0f172a;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+  text-align:left;
+}
+
+.option.correct{
+  background:#bbf7d0;
+  border-color:#16a34a;
+}
+
+.option.wrong{
+  background:#fecaca;
+  border-color:#dc2626;
+}
+
+.feedback{
+  font-size:18px;
+  font-weight:bold;
+  margin-top:12px;
+  color:#1e3a8a;
+}
+
+.nav{
+  display:flex;
+  gap:8px;
+  margin-top:12px;
+}
+
+.nav button{
+  flex:1;
+  padding:14px 8px;
+  border:none;
+  border-radius:14px;
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
+  color:#fff;
+}
+
+.prev{background:#334155;}
+.next{background:#2563eb;}
+.restart{background:#dc2626;}
+
+.counter{
+  text-align:center;
+  color:#bfdbfe;
+  font-weight:bold;
+  margin-top:8px;
+}
+
+footer{
+  text-align:center;
+  font-size:13px;
+  color:#dbeafe;
+  padding:10px 0 2px;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <h1>CURSO DE CONTABILIDADE PROFESSOR MOREIRA</h1>
+  <p>CPC 00 (R2) – Estrutura Conceitual</p>
+</header>
+
+<div id="slides">
+
+<section class="card active">
+  <span class="badge">Figurinha Inteligente</span>
+  <div class="smart-sticker">
+    <div class="emoji">🧠📘⚖️</div>
+    <strong>Estrutura Conceitual</strong>
+    <p>É a base teórica que orienta os relatórios financeiros para fins gerais.</p>
+    <p>Ela ajuda a criar normas contábeis consistentes, orientar preparadores e facilitar a interpretação dos Pronunciamentos.</p>
+  </div>
+</section>
+
+<section class="card">
+  <span class="badge">Flashcard 1</span>
+  <h2>Toque no cartão</h2>
+  <div class="flashcard" onclick="this.classList.toggle('show')">
+    <div class="flash-question">🎯 O que a Estrutura Conceitual descreve?</div>
+    <div class="flash-answer">Descreve o objetivo e os conceitos do relatório financeiro para fins gerais.</div>
+  </div>
+</section>
+
+<section class="card">
+  <span class="badge">Flashcard 2</span>
+  <h2>Toque no cartão</h2>
+  <div class="flashcard" onclick="this.classList.toggle('show')">
+    <div class="flash-question">⚠️ A Estrutura Conceitual é um Pronunciamento?</div>
+    <div class="flash-answer">Não. Ela não é Pronunciamento Técnico e não se sobrepõe aos CPCs.</div>
+  </div>
+</section>
+
+<section class="card">
+  <span class="badge">Flashcard 3</span>
+  <h2>Toque no cartão</h2>
+  <div class="flashcard" onclick="this.classList.toggle('show')">
+    <div class="flash-question">🎓 Qual mnemônico resume a missão da IFRS?</div>
+    <div class="flash-answer">T A E: Transparência, Accountability e Eficiência Econômica.</div>
+  </div>
+</section>
+
+<section class="card">
+  <span class="badge">Mapa Mental</span>
+  <h2>🧠 Situação e Finalidade</h2>
+
+  <h3>🎯 Estrutura Conceitual</h3>
+  <ul>
+    <li>Descreve o objetivo do relatório financeiro para fins gerais.</li>
+    <li>Apresenta os conceitos que fundamentam as demonstrações contábeis.</li>
+    <li>Funciona como a “Constituição da Contabilidade”.</li>
+  </ul>
+
+  <h3>📌 Finalidades</h3>
+  <ul>
+    <li>Auxiliar o IASB e o CPC na criação de normas consistentes.</li>
+    <li>Auxiliar preparadores quando não houver norma específica.</li>
+    <li>Auxiliar todos a compreender e interpretar os Pronunciamentos.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <span class="badge">Mapa Mental</span>
+  <h2>🌎 Convergência e Hierarquia</h2>
+
+  <h3>🌍 CPC + IASB</h3>
+  <ul>
+    <li>Desde 2008, o CPC adota a Estrutura Conceitual emitida pelo IASB.</li>
+    <li>Objetivo: convergência às normas internacionais IFRS.</li>
+    <li>Favorece comparabilidade internacional.</li>
+  </ul>
+
+  <h3>⚠️ Hierarquia</h3>
+  <ul>
+    <li>A Estrutura Conceitual não é Pronunciamento.</li>
+    <li>Não prevalece sobre CPC específico.</li>
+    <li>Em caso de conflito, o Pronunciamento prevalece.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <span class="badge">Mapa Mental</span>
+  <h2>🔄 Revisão e Divergências</h2>
+
+  <h3>📌 Divergência</h3>
+  <ul>
+    <li>O IASB pode emitir norma divergente da Estrutura Conceitual.</li>
+    <li>Nesse caso, explicará a divergência na Base para Conclusões.</li>
+  </ul>
+
+  <h3>⚙️ Revisão</h3>
+  <ul>
+    <li>A Estrutura Conceitual pode ser revisada periodicamente.</li>
+    <li>A revisão não altera automaticamente os CPCs.</li>
+    <li>Para alterar CPC, é necessário devido processo formal.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <span class="badge">Mapa Mental</span>
+  <h2>🌍 Missão da IFRS</h2>
+
+  <h3>🎯 T A E</h3>
+  <ul>
+    <li>Transparência</li>
+    <li>Accountability</li>
+    <li>Eficiência Econômica</li>
+  </ul>
+
+  <h3>🔍 Transparência</h3>
+  <ul>
+    <li>Melhora a qualidade da informação.</li>
+    <li>Aumenta a comparabilidade internacional.</li>
+    <li>Permite decisões econômicas fundamentadas.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <span class="badge">Mapa Mental</span>
+  <h2>📋 Accountability e Eficiência</h2>
+
+  <h3>📋 Accountability</h3>
+  <ul>
+    <li>Reduz a assimetria informacional.</li>
+    <li>Responsabiliza a administração.</li>
+    <li>Ajuda reguladores e investidores.</li>
+  </ul>
+
+  <h3>💰 Eficiência Econômica</h3>
+  <ul>
+    <li>Ajuda investidores a identificar riscos e oportunidades.</li>
+    <li>Melhora a alocação de capital.</li>
+    <li>Reduz custos de relatórios internacionais.</li>
+  </ul>
+</section>
+
+<section class="card quiz">
+  <span class="badge">Quiz 1 de 5</span>
+  <h2>1. A Estrutura Conceitual descreve:</h2>
+  <button class="option" onclick="answer(this,false)">Apenas regras fiscais.</button>
+  <button class="option" onclick="answer(this,true)">O objetivo e os conceitos do relatório financeiro para fins gerais.</button>
+  <button class="option" onclick="answer(this,false)">Somente lançamentos contábeis.</button>
+  <button class="option" onclick="answer(this,false)">Apenas normas de auditoria.</button>
+  <div class="feedback"></div>
+</section>
+
+<section class="card quiz">
+  <span class="badge">Quiz 2 de 5</span>
+  <h2>2. A Estrutura Conceitual:</h2>
+  <button class="option" onclick="answer(this,false)">É superior a todos os CPCs.</button>
+  <button class="option" onclick="answer(this,false)">Substitui os Pronunciamentos.</button>
+  <button class="option" onclick="answer(this,true)">Não é Pronunciamento e não se sobrepõe aos CPCs.</button>
+  <button class="option" onclick="answer(this,false)">É obrigatória apenas para bancos.</button>
+  <div class="feedback"></div>
+</section>
+
+<section class="card quiz">
+  <span class="badge">Quiz 3 de 5</span>
+  <h2>3. Quando não há pronunciamento específico, a Estrutura Conceitual auxilia:</h2>
+  <button class="option" onclick="answer(this,true)">Os preparadores a desenvolver políticas contábeis consistentes.</button>
+  <button class="option" onclick="answer(this,false)">A Receita Federal a calcular impostos.</button>
+  <button class="option" onclick="answer(this,false)">Somente auditores independentes.</button>
+  <button class="option" onclick="answer(this,false)">Apenas investidores estrangeiros.</button>
+  <div class="feedback"></div>
+</section>
+
+<section class="card quiz">
+  <span class="badge">Quiz 4 de 5</span>
+  <h2>4. A revisão da Estrutura Conceitual:</h2>
+  <button class="option" onclick="answer(this,false)">Altera automaticamente todos os CPCs.</button>
+  <button class="option" onclick="answer(this,true)">Não altera automaticamente os Pronunciamentos.</button>
+  <button class="option" onclick="answer(this,false)">Revoga todas as normas anteriores.</button>
+  <button class="option" onclick="answer(this,false)">Impede novas normas contábeis.</button>
+  <div class="feedback"></div>
+</section>
+
+<section class="card quiz">
+  <span class="badge">Quiz 5 de 5</span>
+  <h2>5. O mnemônico TAE significa:</h2>
+  <button class="option" onclick="answer(this,false)">Técnica, Ativo e Escrituração.</button>
+  <button class="option" onclick="answer(this,true)">Transparência, Accountability e Eficiência Econômica.</button>
+  <button class="option" onclick="answer(this,false)">Tributo, Auditoria e Estoque.</button>
+  <button class="option" onclick="answer(this,false)">Teste, Ajuste e Evidência.</button>
+  <div class="feedback"></div>
+</section>
+
+<section class="card">
+  <span class="badge">Questões Comentadas</span>
+  <h2>📚 Questões para Fixação</h2>
+
+  <h3>1. A Estrutura Conceitual é um Pronunciamento Técnico?</h3>
+  <p>❌ Não. Ela não é pronunciamento propriamente dito e não se sobrepõe a qualquer CPC.</p>
+
+  <h3>2. Quem ela auxilia?</h3>
+  <p>✅ IASB/CPC, preparadores das demonstrações e todos que precisam interpretar os Pronunciamentos.</p>
+
+  <h3>3. Qual a missão ligada à IFRS Foundation?</h3>
+  <p>✅ Desenvolver normas que tragam transparência, accountability e eficiência econômica.</p>
+
+  <h3>4. O que ocorre se um CPC divergir da Estrutura Conceitual?</h3>
+  <p>✅ A divergência será explicada na Base para Conclusões.</p>
+
+  <h3>5. Revisar a Estrutura altera os CPCs automaticamente?</h3>
+  <p>❌ Não. É necessário devido processo para alterar Pronunciamento.</p>
+</section>
+
+<section class="card">
+  <span class="badge">Resumo Final</span>
+  <h2>🎯 Resumo Matador</h2>
+
+  <p>✅ A Estrutura Conceitual orienta a criação, interpretação e aplicação dos Pronunciamentos.</p>
+  <p>✅ Não é Pronunciamento Técnico.</p>
+  <p>✅ Não se sobrepõe aos CPCs.</p>
+  <p>✅ Pode ser revisada, mas isso não altera automaticamente os Pronunciamentos.</p>
+  <p>✅ Sua missão se conecta ao TAE:</p>
+
+  <h3>🔵 T = Transparência</h3>
+  <h3>🟢 A = Accountability</h3>
+  <h3>🟣 E = Eficiência Econômica</h3>
+</section>
+
+</div>
+
+<div class="nav">
+  <button class="prev" onclick="prevSlide()">⬅️ Voltar</button>
+  <button class="restart" onclick="restart()">🔄 Reiniciar</button>
+  <button class="next" onclick="nextSlide()">Avançar ➡️</button>
+</div>
+
+<div class="counter" id="counter"></div>
+
+<footer>
+  Curso de Contabilidade Professor Moreira
+</footer>
+
+</div>
+
+<script>
+let current = 0;
+const cards = document.querySelectorAll(".card");
+const counter = document.getElementById("counter");
+
+function showSlide(index){
+  cards.forEach(card => card.classList.remove("active"));
+  cards[index].classList.add("active");
+  counter.innerText = "Tela " + (index + 1) + " de " + cards.length;
+}
+
+function nextSlide(){
+  if(current < cards.length - 1){
+    current++;
+    showSlide(current);
+  }
+}
+
+function prevSlide(){
+  if(current > 0){
+    current--;
+    showSlide(current);
+  }
+}
+
+function restart(){
+  current = 0;
+  document.querySelectorAll(".option").forEach(btn=>{
+    btn.classList.remove("correct","wrong");
+    btn.disabled = false;
+  });
+  document.querySelectorAll(".feedback").forEach(f=>f.innerText="");
+  document.querySelectorAll(".flashcard").forEach(f=>f.classList.remove("show"));
+  showSlide(current);
+}
+
+function answer(btn, correct){
+  const quiz = btn.parentElement;
+  const buttons = quiz.querySelectorAll(".option");
+  const feedback = quiz.querySelector(".feedback");
+
+  buttons.forEach(b => b.disabled = true);
+
+  if(correct){
+    btn.classList.add("correct");
+    feedback.innerText = "✅ Correto! Muito bem!";
+  }else{
+    btn.classList.add("wrong");
+    feedback.innerText = "❌ Errado. Revise o mapa mental.";
+    buttons.forEach(b=>{
+      if(b.getAttribute("onclick").includes("true")){
+        b.classList.add("correct");
+      }
+    });
+  }
+}
+
+showSlide(current);
+</script>
+
+</body>
+</html>
